@@ -1,0 +1,4 @@
+Sprint,Task ID,Assignee,Branch riêng,Mục tiêu / Nội dung công việc,Start date,Due date,Status,Progress,Ghi chú
+Sprint 2 - Core,DSC-W2-T01,Nguyễn Minh Chung (Leader),integration/discuss-w2,G0 và duyệt khai báo trước code; kiểm quyền Git; review migration và phục hồi; chuẩn bị AC-05; báo cáo,2026-12-28,2027-01-03,Planned,0%,29/12 chốt phạm vi theo bằng chứng; 02/01 review/demo; tối 03/01 nộp đúng lớp–ca
+Sprint 2 - Core,DSC-W2-T02,Mai Nguyễn Nam Hải,feat/discuss-w2-channels-messages,MF-01/02 và AC-01/02; hồ sơ nguồn và nhãn AI-01,2026-12-28,2027-01-02,Planned,0%,29/12 xác nhận đã đọc và khai báo trước code; bàn giao hợp đồng cho Phát; PR từ fork riêng; test URL trực tiếp và retry gửi tin
+Sprint 2 - Core,DSC-W2-T03,Phan Đình Phát,feat/discuss-w2-files-mentions,MF-03/04 và AC-03/04; hồ sơ nguồn và nhãn AI-02,2026-12-28,2027-01-02,Planned,0%,29/12 xác nhận đã đọc và khai báo trước code; PR từ fork riêng; test URL tệp cũ và worker khi retry hoặc rút quyền

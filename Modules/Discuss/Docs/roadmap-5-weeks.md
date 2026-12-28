@@ -24,7 +24,19 @@ Người phụ trách là đầu mối, không làm mất trách nhiệm review 
 | **W2: 28/12/2026–03/01/2027 — Nghiệp vụ core** | Chốt các quyết định cần cho code; tạo/đánh giá phần tích hợp module theo hướng dẫn dự án; review ACL và migration của A/B | Bắt đầu hiện thực MF-01/02 sau G0; test theo AC-01/02; tiếp tục xin phép/chuẩn bị dữ liệu AI-01 | Bắt đầu hiện thực MF-03/04 sau G0; test theo AC-03/04; tiếp tục xin phép/chuẩn bị dữ liệu AI-02 | PR nhỏ theo MF; không đưa policy chưa duyệt thành logic |
 | **W3: 04–10/01/2027 — Hoàn thiện 5 MF** | Phụ trách hiện thực MF-05; tích hợp MF-01..04; rà tìm kiếm theo quyền và archive theo AC-05 | Hoàn tất/ổn định MF-01/02; hoàn thiện nhãn/split và 2 baseline AI-01 nếu data gate đạt | Hoàn tất/ổn định MF-03/04; hoàn thiện nhãn/split và 2 baseline AI-02 nếu data gate đạt | Demo 5 luồng nghiệp vụ trên nguồn có quyền; dữ liệu AI đạt điều kiện G0/G1 hoặc báo blocked |
 | **W4: 11–17/01/2027 — AI G2 và tích hợp** | Tích hợp job/runtime nội bộ, kiểm tra quyền/snapshot; hỗ trợ review checkpoint/evidence, không thay model owner | Train/fine-tune AI-01, lưu train code/config/seed/checkpoint/checksum, ablation theo yêu cầu | Train/fine-tune AI-02, lưu train code/config/seed/checkpoint/checksum, ablation theo yêu cầu | Chỉ báo G2 khi có artifact học thật và đủ evidence; nếu chưa đủ data/compute thì ghi blocked |
-| **W5: 18–24/01/2027 — Đánh giá/nghiệm thu** | Điều phối end-to-end, quyền/offline/error-path, smoke test, demo, báo cáo và tích hợp cuối | Đánh giá holdout AI-01, slices/CI, phân tích lỗi và ít nhất 30 ca tích hợp theo yêu cầu | Đánh giá holdout AI-02, slices/CI, phân tích lỗi và ít nhất 30 ca tích hợp theo yêu cầu | Báo đạt/chưa đạt theo AC-01..07 và gates; không hạ ngưỡng, không thay test bằng screenshot/mock |
+| **W5: 18–24/01/2027 — Đánh giá/nghiệm thu (G3/G4)** | Điều phối end-to-end, quyền/offline/error-path, smoke test, demo, tái lập từ checkout sạch, rollback, báo cáo và tích hợp cuối | Đánh giá holdout AI-01, slices/CI, phân tích lỗi và ít nhất 30 ca tích hợp theo yêu cầu | Đánh giá holdout AI-02, slices/CI, phân tích lỗi và ít nhất 30 ca tích hợp theo yêu cầu | Báo đạt/chưa đạt theo AC-01..07 và gates; không hạ ngưỡng, không thay test bằng screenshot/mock |
+
+### Cổng G0–G4 theo tuần
+
+Ánh xạ từ [chuẩn yêu cầu AI](../../../../../AI_REQUIREMENTS_STANDARD.md) §§G0–G4. Đạt cổng phải có evidence thật; không tự công bố đạt khi thiếu bằng chứng.
+
+| Cổng | Nội dung chính | Tuần mục tiêu | Evidence cần có |
+| --- | --- | --- | --- |
+| G0 | Policy nghiệp vụ và quyền dữ liệu AI được chủ thẩm quyền chốt | W1 (rà), W2 (chốt phần cần cho code) | [APPROVAL.md](../APPROVAL.md) ghi người xác nhận, ngày, căn cứ; mục chưa có xác nhận giữ `OPEN` |
+| G1 — Dữ liệu | Dataset, labeling guide, manifest/checksum, split IDs, leakage audit | W3 | Manifest/checksum, split theo thread, kiểm tra leakage; nếu thiếu nguồn/quyền thì báo blocked |
+| G2 — Model | Code train/infer/eval, checkpoint, baseline, 2 ablation, eval kết quả | W4 | Artifact học thật + bằng chứng đánh giá; nếu thiếu data/compute thì ghi blocked |
+| G3 — Tích hợp | Migration/API/UI/queue, ≥30 ca mỗi chức năng, model down | W4–W5 | Ca tích hợp chạy trên môi trường nội bộ, kết quả quyền/idempotency |
+| G4 — Nghiệm thu | Demo end-to-end 7 flows, tái lập từ checkout sạch, rollback, local-only network evidence | W5 | Demo theo quyền, lệnh tái lập, kế hoạch rollback, bằng chứng cấm egress |
 
 Mỗi tuần tạo plan/report chi tiết theo mẫu trong `Docs/weekN/plans/` và `Docs/weekN/reports/`; cập nhật status/progress từ checklist đã review, không ghi theo tỷ lệ chia người.
 
