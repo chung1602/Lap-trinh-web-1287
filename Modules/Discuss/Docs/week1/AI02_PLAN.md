@@ -2,7 +2,7 @@
 
 - **Phụ trách:** Phan Đình Phát.
 - **Truy vết:** DSC-FR-07, DSC-MF-07, DSC-AC-07, DSC-AI-02-RQ-01..10, DATA-01..04, EXP-01..04.
-- **Trạng thái:** kế hoạch đề xuất. **Chưa có dữ liệu, chưa có model. Quyền dữ liệu: OPEN (G0-07).**
+- **Trạng thái:** kế hoạch đề xuất. **Hướng dữ liệu đã được Leader duyệt (G0-07, 28/12/2026); chưa có phiếu đồng ý, chưa thu thập, chưa có model.**
 
 ## 1. Bài toán
 
@@ -71,3 +71,48 @@ Báo cáo kèm CI 95% bootstrap theo thread, kết quả theo từng ca khó, co
 | G2 | Code, checkpoint, baseline, ablation, báo cáo | Chưa bắt đầu |
 | G3 | API/UI/queue, ≥30 ca tích hợp, quyền/version/idempotency, model down | Chưa bắt đầu |
 | G4 | Demo end-to-end, tái lập từ checkout sạch, bằng chứng chạy nội bộ | Chưa bắt đầu |
+
+## 9. Cập nhật W2 (đề xuất, chờ review)
+
+**Nguồn theo G0-07:** (1) hội thoại thành viên tự nguyện cung cấp, có phiếu đồng ý (mục đích, thời hạn, quyền rút), đã ẩn danh; (2) AMI Corpus (CC BY theo sổ G0) để bổ sung tiếng Anh, không thay tiếng Việt; (3) dữ liệu tổng hợp chỉ cho train/stress test. Người gán nhãn thứ hai: Mai Nguyễn Nam Hải.
+
+**Trạng thái xin phép:** mẫu phiếu chưa được duyệt, chưa xin ai, chưa thu thập.
+
+**Schema nhãn:**
+
+| Trường | Giá trị |
+| --- | --- |
+| thread_id, cutoff_message_id | Thread và thời điểm chốt nhãn |
+| action_text, action_span | Nội dung việc; `message_id`, vị trí đầu/cuối |
+| assignee_id | user ID hoặc `unknown` |
+| due_at, due_text | ISO 8601 hoặc `null`; cụm chữ gốc |
+| status | `proposed` / `agreed` / `cancelled` / `done` |
+| evidence_message_ids | Ít nhất một tin |
+
+**Ca khó (dữ liệu giả minh họa, không tính vào dataset):**
+
+| Ca | Hội thoại | Nhãn đúng tại cutoff |
+| --- | --- | --- |
+| Đổi hạn | m1: "An gửi báo cáo thứ Sáu nhé" / m2: "Ok" / m3: "Dời sang thứ Hai" | Một action, hạn thứ Hai, evidence m1–m3 |
+| Hủy việc | m1: "Bình chuẩn bị demo" / m2: "Thôi, không demo nữa" | status `cancelled`, không tạo draft mới |
+| Chưa rõ người | m1: "Cần ai đó sửa lỗi đăng nhập" | assignee `unknown`, due `null` |
+
+**Split:** theo thread, mọi phiên bản và bản augmentation của một thread nằm cùng một tập; đề xuất 60/20/20; lưu hash từng tập.
+
+**Manifest mẫu (chưa có dữ liệu):**
+
+```json
+{
+  "dataset_id": "dsc-ai02-actions",
+  "version": "0.0-template",
+  "source": "tbd",
+  "license_or_consent": "pending",
+  "collected_from": null,
+  "collected_to": null,
+  "unit": "thread",
+  "count_threads": 0,
+  "checksum": null,
+  "split_hashes": { "train": null, "val": null, "test": null },
+  "approved_by": null
+}
+```
