@@ -1,0 +1,16 @@
+{
+  "scope": "Du lieu gia cho kiem thu, KHONG phai dataset AI",
+  "users": [
+    { "id": 1, "name": "owner" },
+    { "id": 2, "name": "member" },
+    { "id": 3, "name": "outsider" }
+  ],
+  "channel": { "id": 10, "privacy": "private", "status": "active", "owner_id": 1 },
+  "members": [
+    { "channel_id": 10, "user_id": 1, "role": "owner", "removed_at": null },
+    { "channel_id": 10, "user_id": 2, "role": "member", "removed_at": null }
+  ],
+  "message": { "id": 100, "channel_id": 10, "sender_id": 1, "thread_root_id": null, "version": 1, "recalled_at": null, "body": "Nho member xem tai lieu", "mentioned_user_ids": [2] },
+  "document_access": [ { "document_id": 501, "document_version": 1, "user_ids": [1] } ],
+  "attachment": { "id": 901, "message_id": 100, "document_id": 501, "document_version": 1, "shared_by": 1 }
+}
