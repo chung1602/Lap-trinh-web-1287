@@ -81,7 +81,7 @@
 
 | Cổng | Điều kiện | Trạng thái |
 | --- | --- | --- |
-| G0 | Quyền nguồn, ngôn ngữ, metric/ngưỡng, phần cứng được duyệt | `OPEN` |
+| G0 | Quyền nguồn, ngôn ngữ, metric/ngưỡng, phần cứng được duyệt | Leader duyệt hướng dữ liệu 28/12/2026 (G0-07); phiếu đồng ý và model cụ thể còn chờ. Xem [hồ sơ W2](../week2/ai01/README.md) |
 | G1 | Dataset, hướng dẫn nhãn, manifest, split, leakage audit, agreement | Chưa bắt đầu |
 | G2 | Checkpoint, baseline, ablation, CI, phân tích lỗi | Chưa bắt đầu |
 

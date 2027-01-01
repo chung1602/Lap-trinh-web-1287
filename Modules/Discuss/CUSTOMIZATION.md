@@ -60,6 +60,12 @@ Các điểm G0 được nêu trong đặc tả được tổng hợp tại [APP
 - **AI-01:** cập nhật hồ sơ nguồn–giấy phép–nhãn theo AI01_PLAN; nộp manifest mẫu; chưa thu thập dữ liệu thật trong đợt này.
 - **Review/Leader/PR:** Leader Nguyễn Minh Chung; PR từ fork.
 
+### Cập nhật khi hiện thực (01/01/2027, chờ Leader review)
+
+- Bổ sung so với khai báo: route `GET /users`, `POST /channels/{id}/join`; cột `history_from_message_id`; `/modules/discuss` mở màn hình Thảo luận.
+- Các diễn giải chưa có trong G0 và kết quả kiểm tra: [PR_DSC-W2-T02.md](Docs/week2/PR_DSC-W2-T02.md).
+- Code được viết ngày 01/01/2027, sau mốc 30–31/12 của kế hoạch.
+
 ---
 
 # Khai báo custom — DSC-W2-T03 (Phan Đình Phát)

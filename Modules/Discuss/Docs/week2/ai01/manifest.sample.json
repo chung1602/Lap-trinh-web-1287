@@ -1,0 +1,7 @@
+{
+  "dataset_id": "dsc-ai01-vi", "version": "0.0-sample", "source": "consented_team_threads",
+  "owner": null, "license_or_consent": "pending_form_approval", "collected_at": null, "time_range": null,
+  "language": "vi", "unit": "thread_at_cutoff", "schema_version": "1", "sha256": null,
+  "n_raw": 0, "n_clean": 0, "n_excluded": 0, "label_distribution": {}, "tag_distribution": {},
+  "split_ids_sha256": null, "access_list": [], "retention_until": null
+}

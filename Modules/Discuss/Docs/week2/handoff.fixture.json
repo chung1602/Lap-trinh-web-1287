@@ -1,0 +1,14 @@
+{
+  "note": "Dữ liệu giả cho MF-03/04, không phải người thật",
+  "users": [
+    {"key": "A", "name": "Chu kenh", "permissions": ["access Discuss"]},
+    {"key": "B", "name": "Thanh vien", "permissions": ["access Discuss"]},
+    {"key": "C", "name": "Nguoi ngoai", "permissions": ["access Discuss"]}
+  ],
+  "channel": {"name": "Rieng", "purpose": "Thu", "privacy": "private", "owner": "A", "members": ["B"]},
+  "messages": [
+    {"key": "m1", "sender": "A", "body": "Tin goc", "reply_to": null},
+    {"key": "m2", "sender": "B", "body": "Tra loi", "reply_to": "m1"}
+  ],
+  "expected": {"A": "read_write_manage", "B": "read_write", "C": 404}
+}
